@@ -7,36 +7,31 @@
   root.className="wvsn-ft";
 
   var css=[
-    ".wvsn-ft{--navy:#002855;--gold:#eaaa00;--ink:#1c2430;--muted:#5b6573;--line:#d9dde3;--tint:#f4f6f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);font-size:18px;line-height:1.5;margin:0 auto}",
+    ".wvsn-ft{color:#1a1a1a;font-size:18px;line-height:1.55;margin:0 auto}",
     ".wvsn-ft *{box-sizing:border-box}",
-    ".wvsn-ft .why{border-left:5px solid var(--gold);background:var(--tint);padding:18px 22px;margin:0 0 28px}",
-    ".wvsn-ft .why h3{font-size:1.15em;margin:0 0 8px;color:var(--navy);border:0;padding:0}",
-    ".wvsn-ft .why p{margin:0 0 10px}.wvsn-ft .why p:last-child{margin-bottom:0}",
-    ".wvsn-ft a{color:var(--navy);text-decoration:underline}",
-    ".wvsn-ft h3.team{font-size:1.5em;line-height:1.2;margin:36px 0 14px;padding:0 0 8px;color:var(--navy);border-bottom:3px solid var(--navy)}",
-    ".wvsn-ft h4{font-size:1.1em;margin:28px 0 4px;color:var(--ink)}",
-    ".wvsn-ft .hint,.wvsn-ft .upd,.wvsn-ft .note{font-size:.8em;color:var(--muted);margin:0 0 8px}",
-    ".wvsn-ft .note{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}",
-    ".wvsn-ft .cards{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 6px}",
-    ".wvsn-ft .card{flex:1 1 200px;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:4px;padding:14px 16px;background:#fff}",
-    ".wvsn-ft .card.main{border-top-color:var(--gold)}",
-    ".wvsn-ft .card .lab{font-size:.78em;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}",
-    ".wvsn-ft .card .big{font-size:2.3em;font-weight:700;line-height:1.1;color:var(--navy);margin:6px 0 2px;font-variant-numeric:tabular-nums}",
-    ".wvsn-ft .card .sub{font-size:.85em;color:var(--muted)}",
+    ".wvsn-ft p{margin:0 0 14px}",
+    ".wvsn-ft a{color:#002855;text-decoration:underline}",
+    ".wvsn-ft h3{font-size:1.2em;font-weight:700 !important;margin:0 0 8px;color:#1a1a1a}",
+    ".wvsn-ft h3.team{font-size:1.45em;font-weight:700 !important;line-height:1.2;margin:40px 0 10px;padding:0 0 6px;color:#002855;border-bottom:2px solid #002855}",
+    ".wvsn-ft h4{font-size:1.05em;font-weight:700 !important;margin:26px 0 4px;color:#1a1a1a}",
+    ".wvsn-ft .sum{font-size:1.05em;margin:0 0 6px}",
+    ".wvsn-ft .sum strong{font-weight:700}",
+    ".wvsn-ft .hint,.wvsn-ft .upd,.wvsn-ft .note{font-size:.82em;color:#555;margin:0 0 8px}",
+    ".wvsn-ft .upd{font-style:italic;margin-top:4px}",
+    ".wvsn-ft .note{margin-top:30px;border-top:1px solid #ccc;padding-top:12px}",
     ".wvsn-ft .wrap{overflow-x:auto;margin:6px 0 0}",
-    ".wvsn-ft table{border-collapse:collapse;width:100%;font-size:.92em;font-variant-numeric:tabular-nums;margin:0;border:0}",
-    ".wvsn-ft th,.wvsn-ft td{padding:11px 12px;border:0;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:middle}",
-    ".wvsn-ft th{background:var(--navy);color:#fff;font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}",
+    ".wvsn-ft table{border-collapse:collapse;width:100%;font-size:.92em;font-variant-numeric:tabular-nums;margin:0;border:0;background:none}",
+    ".wvsn-ft th,.wvsn-ft td{padding:10px 12px;border:0;border-bottom:1px solid #ddd;text-align:right;white-space:nowrap;vertical-align:middle;background:none}",
+    ".wvsn-ft th{font-weight:700 !important;color:#1a1a1a;white-space:normal;vertical-align:bottom;line-height:1.25;border-bottom:2px solid #1a1a1a}",
     ".wvsn-ft th.l,.wvsn-ft td.l{text-align:left}",
     ".wvsn-ft td.w{white-space:normal;min-width:11em}",
-    ".wvsn-ft tbody tr:nth-child(even) td{background:var(--tint)}",
-    ".wvsn-ft tr.k td{background:#fdf6df !important;font-weight:600}",
-    ".wvsn-ft .s{display:block;font-size:.82em;font-weight:400;color:var(--muted)}",
-    ".wvsn-ft th button{all:unset;cursor:pointer;display:inline-block;color:#fff;font:inherit;font-weight:600}",
+    ".wvsn-ft tr.k td{font-weight:700}",
+    ".wvsn-ft .s{display:block;font-size:.82em;font-weight:400;color:#666}",
+    ".wvsn-ft th button{all:unset;cursor:pointer;display:inline-block;font:inherit;font-weight:700;color:inherit}",
     ".wvsn-ft th button:hover,.wvsn-ft th button:focus-visible{text-decoration:underline}",
-    ".wvsn-ft th button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}",
-    ".wvsn-ft th .ar{display:inline-block;width:1em;margin-left:4px;color:var(--gold);font-size:.8em}",
-    "@media (max-width:600px){.wvsn-ft{font-size:16px}.wvsn-ft .card .big{font-size:2em}.wvsn-ft th,.wvsn-ft td{padding:9px 9px}}"
+    ".wvsn-ft th button:focus-visible{outline:2px solid #002855;outline-offset:3px}",
+    ".wvsn-ft th .ar{font-size:.75em}",
+    "@media (max-width:600px){.wvsn-ft{font-size:16px}.wvsn-ft th,.wvsn-ft td{padding:9px 9px}}"
   ].join("");
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
@@ -47,13 +42,13 @@
   function longDate(iso){return new Date(iso+"T12:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});}
   function shortDate(iso){return new Date(iso+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});}
 
-  function card(label,p,sub,main){
-    var c=el("div",null,"card"+(main?" main":""));
-    c.appendChild(el("div",label,"lab"));
-    c.appendChild(el("div",pct(p),"big"));
-    c.appendChild(el("div",p[0]+" of "+p[1]+" made","sub"));
-    if(sub)c.appendChild(el("div",sub,"sub"));
-    return c;
+  function strong(t){return el("strong",t);}
+  function summary(s,ls){
+    var p=el("p",null,"sum");
+    p.appendChild(document.createTextNode("Visitors are shooting "));p.appendChild(strong(pct(s.h2)));
+    p.appendChild(document.createTextNode(" ("+s.h2[0]+" of "+s.h2[1]+") in the second half, toward the students, and "));p.appendChild(strong(pct(s.h1)));
+    p.appendChild(document.createTextNode(" ("+s.h1[0]+" of "+s.h1[1]+") in the first. Last season those figures were "+pct(ls.h2)+" and "+pct(ls.h1)+"."));
+    return p;
   }
 
   function seasonTable(T){
@@ -97,14 +92,14 @@
       });
       b.textContent="";
       rows.forEach(function(g){var r=el("tr");cols.forEach(function(k){r.appendChild(el("td",k.show(g),k.l?"l":""));});b.appendChild(r);});
-      ths.forEach(function(x,i){x.ar.textContent=i===state.col?(state.dir===1?"\u25B2":"\u25BC"):"";x.th.setAttribute("aria-sort",i===state.col?(state.dir===1?"ascending":"descending"):"none");});
+      ths.forEach(function(x,i){x.ar.textContent=i===state.col?(state.dir===1?"\u00A0\u25B2":"\u00A0\u25BC"):"";x.th.setAttribute("aria-sort",i===state.col?(state.dir===1?"ascending":"descending"):"none");});
     }
     draw();return w;
   }
 
   function render(d){
     root.textContent="";
-    var why=el("div",null,"why");
+    var why=el("div");
     why.appendChild(el("h3","Why we track this"));
     why.appendChild(el("p","Before this season, West Virginia moved its student section at Hope Coliseum from the sideline to the seats behind the basket visiting teams shoot at in the second half. The athletic department said the goal was a hostile second-half environment for opponents."));
     var p2=el("p","Free throws are the simplest place to look for an effect, because a visiting shooter stands alone at the line facing those seats. This page counts every free throw visiting teams take in Morgantown, split by half, and compares it with last season and with how the same opponents shoot everywhere else. ");
@@ -117,11 +112,7 @@
       var T=d.teams[label];if(!T)return;
       var s=T.season,ls=T.last_season;
       root.appendChild(el("h3",label+"'s basketball","team"));
-      var cards=el("div",null,"cards");
-      cards.appendChild(card("Second half, toward the students",s.h2,"Last season: "+pct(ls.h2),true));
-      cards.appendChild(card("First half, away from the students",s.h1,"Last season: "+pct(ls.h1)));
-      cards.appendChild(card("All visitor free throws",s.all,s.elsewhere_pct==null?null:"Same opponents elsewhere: "+s.elsewhere_pct.toFixed(1)+"%"));
-      root.appendChild(cards);
+      root.appendChild(summary(s,ls));
       root.appendChild(el("h4","This season and last"));
       root.appendChild(seasonTable(T));
       root.appendChild(el("h4","2026-27 game by game"));
