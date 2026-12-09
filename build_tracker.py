@@ -3,7 +3,7 @@
 
 Reads ESPN's public schedule, play-by-play and team statistics feeds for
 West Virginia men's and women's basketball home games and writes data.json.
-Standard library only. Usage: python3 build_tracker.py [output_path]
+Standard library only. Usage: python3 build_tracker.py [output_path] [--only-if-new-game]
 """
 import json, sys, os, time, datetime, urllib.request
 from zoneinfo import ZoneInfo
@@ -78,7 +78,9 @@ def summarize(games):
             "late": [t("latem"), t("latea")], "elsewhere_pct": round(100 * exp / exp_a, 1) if exp_a else None}
 
 def main():
-    out_path = sys.argv[1] if len(sys.argv) > 1 else "data.json"
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    only_new = "--only-if-new-game" in sys.argv
+    out_path = args[0] if args else "data.json"
     here = os.path.dirname(os.path.abspath(__file__))
     baseline = json.load(open(os.path.join(here, "baseline_2025_26.json")))
     old = json.load(open(out_path)) if os.path.exists(out_path) else None
@@ -99,6 +101,10 @@ def main():
             raise RuntimeError(f"{label}: found {len(games)} games, fewer than the {len(old['teams'][label]['games'])} already published")
         out["teams"][label] = {"season": summarize(games), "last_season": baseline[label], "games": games}
         if games: last_date = max(last_date or games[-1]["date"], games[-1]["date"])
+    if only_new and old:
+        ids = lambda d: sorted(g["id"] for t in d["teams"].values() for g in t["games"])
+        if ids(old) == ids(out):
+            print("NO NEW GAME: data.json left as it is"); return
     out["through"] = last_date
     out["built"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     tmp = out_path + ".tmp"
