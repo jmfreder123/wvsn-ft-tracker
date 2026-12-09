@@ -1,2 +1,2 @@
 <!-- Paste this one line into the WordPress page (Text/Code mode). -->
-<div id="wvsn-ft-tracker">Loading the free throw tracker…</div><script src="https://cdn.jsdelivr.net/gh/jmfreder123/wvsn-ft-tracker@main/tracker.js"></script>
+<div id="wvsn-ft-tracker">Loading the free throw tracker…</div><script>fetch("https://raw.githubusercontent.com/jmfreder123/wvsn-ft-tracker/main/tracker.js",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){(new Function(t))()}).catch(function(){document.getElementById("wvsn-ft-tracker").textContent="The free throw tracker is temporarily unavailable."});</script>

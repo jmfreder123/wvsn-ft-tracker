@@ -45,7 +45,7 @@
   function strong(t){return el("strong",t);}
   function summary(s,ls){
     var p=el("p",null,"sum");
-    p.appendChild(document.createTextNode("Visitors are shooting "));p.appendChild(strong(pct(s.h2)));
+    p.appendChild(document.createTextNode("Visiting teams are shooting "));p.appendChild(strong(pct(s.h2)));
     p.appendChild(document.createTextNode(" ("+s.h2[0]+" of "+s.h2[1]+") in the second half, toward the students, and "));p.appendChild(strong(pct(s.h1)));
     p.appendChild(document.createTextNode(" ("+s.h1[0]+" of "+s.h1[1]+") in the first. Last season those figures were "+pct(ls.h2)+" and "+pct(ls.h1)+"."));
     return p;
@@ -53,7 +53,7 @@
 
   function seasonTable(T){
     var w=el("div",null,"wrap"),t=el("table"),h=el("thead"),b=el("tbody"),tr=el("tr");
-    ["Season","Home games","First half","Second half","All free throws","Visitors' average elsewhere","Final 5 minutes, within 6 points"].forEach(function(x,i){var th=el("th",x);if(i===0)th.className="l";th.scope="col";tr.appendChild(th);});
+    ["Season","Home games","Visitors, first half","Visitors, second half","Visitors, all free throws","Visitors' average elsewhere","Visitors, final 5 minutes within 6 points"].forEach(function(x,i){var th=el("th",x);if(i===0)th.className="l";th.scope="col";tr.appendChild(th);});
     h.appendChild(tr);t.appendChild(h);
     [["2026-27 (students behind the second-half basket)",T.season,true],["2025-26 (students on the sideline)",T.last_season,false]].forEach(function(r){
       var s=r[1],row=el("tr");if(r[2])row.className="k";
@@ -67,9 +67,9 @@
     var cols=[
       {h:"Date",l:true,key:function(g){return g.date;},show:function(g){return shortDate(g.date);}},
       {h:"Opponent",l:true,key:function(g){return g.opp.toLowerCase();},show:function(g){return g.opp;}},
-      {h:"First half",key:function(g){return num([g.H1m,g.H1a]);},show:function(g){return g.H1m+"-"+g.H1a;}},
-      {h:"Second half",key:function(g){return num([g.H2m,g.H2a]);},show:function(g){return g.H2m+"-"+g.H2a;}},
-      {h:"Game",key:function(g){return num([g.m,g.a]);},show:function(g){return g.m+"-"+g.a+" ("+pct([g.m,g.a])+")";}},
+      {h:"Visitor, first half",key:function(g){return num([g.H1m,g.H1a]);},show:function(g){return g.H1m+"-"+g.H1a;}},
+      {h:"Visitor, second half",key:function(g){return num([g.H2m,g.H2a]);},show:function(g){return g.H2m+"-"+g.H2a;}},
+      {h:"Visitor, game total",key:function(g){return num([g.m,g.a]);},show:function(g){return g.m+"-"+g.a+" ("+pct([g.m,g.a])+")";}},
       {h:"Opponent's average elsewhere",key:function(g){return num([g.opp_m,g.opp_a]);},show:function(g){return pct([g.opp_m,g.opp_a]);}},
       {h:"Difference",key:function(g){var a=num([g.m,g.a]),b=num([g.opp_m,g.opp_a]);return a===null||b===null?null:a-b;},show:function(g){var a=num([g.m,g.a]),b=num([g.opp_m,g.opp_a]);if(a===null||b===null)return "\u2014";var d=a-b;return (d>0?"+":"")+d.toFixed(1);}}
     ];
@@ -106,16 +106,16 @@
     var a=el("a","Read the story that started it.");a.href=STORY_URL;p2.appendChild(a);why.appendChild(p2);
     why.appendChild(el("p","A handful of games is a small sample, and a few makes or misses can move these percentages by several points. The numbers update the morning after each home game."));
     root.appendChild(why);
-    if(d.through)root.appendChild(el("p","Through games of "+longDate(d.through)+".","upd"));
+    root.appendChild(el("p","Every number on this page is a free throw by a visiting team. West Virginia's own free throws are not counted."+(d.through?" Through games of "+longDate(d.through)+".":""),"upd"));
 
     ["Men","Women"].forEach(function(label){
       var T=d.teams[label];if(!T)return;
       var s=T.season,ls=T.last_season;
       root.appendChild(el("h3",label+"'s basketball","team"));
       root.appendChild(summary(s,ls));
-      root.appendChild(el("h4","This season and last"));
+      root.appendChild(el("h4","Visiting teams' free throws, this season and last"));
       root.appendChild(seasonTable(T));
-      root.appendChild(el("h4","2026-27 game by game"));
+      root.appendChild(el("h4","Visiting teams' free throws, game by game, 2026-27"));
       root.appendChild(el("p","Select a column heading to sort.","hint"));
       root.appendChild(gameTable(T.games));
     });
