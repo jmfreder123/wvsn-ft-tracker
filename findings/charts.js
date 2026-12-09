@@ -41,6 +41,10 @@
     ".ftc .ans{font-size:1.05em;margin:10px 0 2px}",
     ".ftc .ans b{font-weight:700}",
     ".ftc .sm{font-size:.85em;color:#666;margin:0}",
+    ".ftc .big{font-size:1.5em;font-weight:700;margin:8px 0 0}",
+    "@keyframes ftcpop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}",
+    ".ftc .sh{transform-box:fill-box;transform-origin:center;animation:ftcpop .22s both}",
+    "@media (prefers-reduced-motion:reduce){.ftc .sh{animation:none}}",
     ".ftc [data-pt]{cursor:pointer}",
     ".ftc [data-pt]:focus{outline:none}",
     ".ftc [data-pt]:focus-visible{stroke:#191919;stroke-width:2.5}"
@@ -245,7 +249,54 @@
       c.table(["Comparison","Estimate","Low end","High end"],rows.map(function(r){return [r.label,sgn(r.v[0]),sgn(r.v[1]),sgn(r.v[2])];}));
     }};}
 
-  var builders={court:court,bytype:byType,arenas:arenas,movers:movers,estimates:estimates};
+  /* 5. simulation: how much 30 free throws bounce around by luck */
+  function sim(D){
+    var N=30,K=19,P=0.7,st={shots:null,tally:{},n:0,fresh:false};
+    (D.movers.Men||[]).forEach(function(r){if(r.school==="West Virginia"&&r.half==="second half"&&r.what==="arrived"){K=r.after[0];N=r.after[1];}});
+    function batch(){var a=[],m=0;for(var i=0;i<N;i++){var hit=Math.random()<P;a.push(hit);if(hit)m++;}st.tally[m]=(st.tally[m]||0)+1;st.n++;return a;}
+    return {title:"Thirty free throws is not many. Try it.",sub:"This is a simulation, not real games. Imagine a shooter who makes 70% over a season. Press the button to have that shooter take "+N+" free throws, and see how far one batch can land from 70%.",
+    source:"Simulated: each shot is an independent 70% chance. West Virginia's visitors are "+K+" of "+N+" in the second half at Hope Coliseum this season (ESPN play-by-play).",
+    draw:function(c){
+      var pk=h("div",null,"pk");
+      [["Shoot "+N+" free throws",1],["Shoot 100 batches",100],["Start over",0]].forEach(function(b){var bt=h("button",b[0]);bt.type="button";bt.addEventListener("click",function(){
+        if(b[1]===0){st.shots=null;st.tally={};st.n=0;}else{for(var i=0;i<b[1];i++)st.shots=batch();st.fresh=(b[1]===1);}c.again();});pk.appendChild(bt);});
+      c.plot.appendChild(pk);
+      var w=c.w,nar=w<480,per=nar?10:15,gap=Math.min(34,Math.floor((w-8)/per)),r=Math.min(11,gap*0.36),rowsN=Math.ceil(N/per),H1=rowsN*gap+6;
+      var svg=s("svg",{viewBox:"0 0 "+w+" "+H1,width:w,height:H1,role:"img","aria-label":st.shots?("Latest batch: "+st.shots.filter(Boolean).length+" of "+N+" made"):"No shots taken yet"});
+      for(var i=0;i<N;i++){var cx=gap/2+(i%per)*gap,cy=gap/2+Math.floor(i/per)*gap+2,hit=st.shots?st.shots[i]:null;
+        var ci=s("circle",{cx:cx,cy:cy,r:r,fill:hit===true?"#257de0":SURF,stroke:hit===null?"#d0d0d0":(hit?"#257de0":"#8a8a8a"),"stroke-width":2});
+        if(hit!==null&&st.fresh){ci.setAttribute("class","sh");ci.setAttribute("style","animation-delay:"+(i*28)+"ms");}
+        svg.appendChild(ci);
+        if(hit===false){var k=r*0.45;svg.appendChild(s("path",{d:"M"+(cx-k)+","+(cy-k)+" L"+(cx+k)+","+(cy+k)+" M"+(cx+k)+","+(cy-k)+" L"+(cx-k)+","+(cy+k),stroke:"#8a8a8a","stroke-width":2,fill:"none"}));}}
+      c.plot.appendChild(svg);st.fresh=false;
+      var m=st.shots?st.shots.filter(Boolean).length:null;
+      c.plot.appendChild(h("p",m===null?"Press the button to shoot.":("Made "+m+" of "+N+": "+f1(100*m/N)+"%"),"big"));
+      c.legend([{color:"#257de0",label:"Made"},{color:"#8a8a8a",hollow:true,label:"Missed"}]);
+      /* tally of all batches so far */
+      var lo=Math.round(N*0.4),hi=N,top=30,ph=nar?120:150,H2=top+ph+40,x=scale(lo-0.5,hi+0.5,10,w-10),colW=(w-20)/(hi-lo+1),mx=1,kk;
+      for(kk in st.tally)mx=Math.max(mx,st.tally[kk]);
+      var sv=s("svg",{viewBox:"0 0 "+w+" "+H2,width:w,height:H2,role:"group","aria-label":"All batches so far, by number made"});
+      sv.appendChild(s("rect",{x:x(lo-0.5),y:top,width:x(K+0.5)-x(lo-0.5),height:ph,fill:"#f3f0e6"}));
+      sv.appendChild(s("text",{x:x(lo-0.5)+4,y:top-8,"font-size":12.5,fill:INK},K+" of "+N+" or worse"+(nar?"":" (West Virginia's visitors)")));
+      var x70=x(N*P);sv.appendChild(s("line",{x1:x70,x2:x70,y1:top,y2:top+ph,stroke:"#8a8a8a","stroke-width":1.5,"stroke-dasharray":"4 3"}));
+      sv.appendChild(s("text",{x:x70+4,y:top-8,"font-size":12.5,fill:INK2},nar?"true 70%":"the shooter's true 70%"));sv.appendChild(s("line",{x1:x70,x2:x70,y1:top-4,y2:top,stroke:"#8a8a8a","stroke-width":1.5}));
+      sv.appendChild(s("line",{x1:10,x2:w-10,y1:top+ph,y2:top+ph,stroke:"#8a8a8a","stroke-width":1}));
+      for(var q=lo;q<=hi;q++){var cnt=st.tally[q]||0;if(q%3===0)sv.appendChild(s("text",{x:x(q),y:top+ph+16,"text-anchor":"middle","font-size":12,fill:INK2},Math.round(100*q/N)+"%"));
+        if(!cnt)continue;var rr=Math.min(colW*0.4,7),lines=[q+" of "+N+" ("+f1(100*q/N)+"%)",cnt+(cnt===1?" batch":" batches")];
+        if(mx*rr*2+4<=ph){for(var j=0;j<cnt;j++){var dd=s("circle",{cx:x(q),cy:top+ph-rr-1-j*(rr*2+1),r:rr,fill:"#257de0"});if(j===cnt-1)c.bind(dd,lines);sv.appendChild(dd);}}
+        else{var bh=Math.max(2,(ph-6)*cnt/mx),bw=Math.min(24,colW-2),bx=x(q)-bw/2,by=top+ph-bh,rd=Math.min(4,bh/2);var bar=s("path",{d:"M"+bx+","+(by+bh)+" V"+(by+rd)+" Q"+bx+","+by+" "+(bx+rd)+","+by+" H"+(bx+bw-rd)+" Q"+(bx+bw)+","+by+" "+(bx+bw)+","+(by+rd)+" V"+(by+bh)+" Z",fill:"#257de0"});c.bind(bar,lines);sv.appendChild(bar);}}
+      sv.appendChild(s("text",{x:w/2,y:H2-4,"text-anchor":"middle","font-size":12,fill:INK2},"Share of the "+N+" free throws made in one batch"));
+      c.plot.appendChild(h("p","Every batch so far","q")).style.marginTop="16px";
+      c.plot.appendChild(sv);
+      var low=0;for(kk in st.tally)if(+kk<=K)low+=st.tally[kk];
+      var ans=h("p",null,"ans");if(st.n){ans.appendChild(document.createTextNode("You have shot "+st.n+(st.n===1?" batch. ":" batches. ")));ans.appendChild(h("b",low+" of "+st.n));ans.appendChild(document.createTextNode(" came out at "+K+" of "+N+" or worse."));}else ans.textContent="No batches yet.";
+      c.plot.appendChild(ans);
+      c.plot.appendChild(h("p","Over the long run, a 70% shooter lands at "+K+" of "+N+" or worse in about 27 of every 100 batches.","sm"));
+      var rows=[];for(q=lo;q<=hi;q++)if(st.tally[q])rows.push([q+" of "+N,f1(100*q/N)+"%",String(st.tally[q])]);
+      c.table(["Made","Percentage","Batches"],rows.length?rows:[["None yet","",""]]);
+    }};}
+
+  var builders={court:court,sim:sim,bytype:byType,arenas:arenas,movers:movers,estimates:estimates};
   fetch(DATA_URL,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(D){
     hosts.forEach(function(host){var b=builders[host.getAttribute("data-chart")];if(b)frame(host,b(D));});
   }).catch(function(){hosts.forEach(function(host){host.textContent="This chart is temporarily unavailable.";});});
