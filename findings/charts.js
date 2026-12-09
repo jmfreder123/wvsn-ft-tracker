@@ -31,6 +31,16 @@
     ".ftc th,.ftc td{border:0;border-bottom:1px solid #e7e7e7;padding:5px 8px;text-align:right;white-space:nowrap;background:none;color:#191919}",
     ".ftc th:first-child,.ftc td:first-child{text-align:left;white-space:normal}",
     ".ftc th{font-weight:700;border-bottom:1px solid #999}",
+    ".ftc .q{font-weight:700;margin:2px 0 6px}",
+    ".ftc .pk{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}",
+    ".ftc .pk button{all:unset;cursor:pointer;padding:7px 12px;border:1px solid #bbb;border-radius:4px;font-size:.92em;color:#191919;background:#fff}",
+    ".ftc .pk button[aria-pressed=true]{background:#191919;border-color:#191919;color:#fff;font-weight:600}",
+    ".ftc .pk button:focus-visible,.ftc select:focus-visible{outline:2px solid #257de0;outline-offset:1px}",
+    ".ftc .sc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.92em;margin:0 0 12px}",
+    ".ftc select{font:inherit;padding:6px 8px;border:1px solid #bbb;border-radius:4px;background:#fff;color:#191919;max-width:100%}",
+    ".ftc .ans{font-size:1.05em;margin:10px 0 2px}",
+    ".ftc .ans b{font-weight:700}",
+    ".ftc .sm{font-size:.85em;color:#666;margin:0}",
     ".ftc [data-pt]{cursor:pointer}",
     ".ftc [data-pt]:focus{outline:none}",
     ".ftc [data-pt]:focus-visible{stroke:#191919;stroke-width:2.5}"
@@ -72,7 +82,7 @@
     function table(heads,rows){tw.textContent="";var t=h("table"),tr=h("tr");heads.forEach(function(x){tr.appendChild(h("th",x));});t.appendChild(tr);rows.forEach(function(r){var row=h("tr");r.forEach(function(c){row.appendChild(h("td",c));});t.appendChild(row);});tw.appendChild(t);}
     function legend(items){lg.textContent="";items.forEach(function(it){var sp=h("span");var i=h("i");if(it.hollow){i.style.border="2.5px solid "+it.color;i.style.background="#fff";}else i.style.background=it.color;sp.appendChild(i);sp.appendChild(document.createTextNode(it.label));lg.appendChild(sp);});}
     var lastW=0;
-    function redraw(){var w=Math.max(280,Math.floor(plot.clientWidth));lastW=w;plot.textContent="";o.draw({plot:plot,w:w,who:state.who,bind:bind,table:table,legend:legend});}
+    function redraw(){var w=Math.max(280,Math.floor(plot.clientWidth));lastW=w;plot.textContent="";o.draw({plot:plot,w:w,who:state.who,bind:bind,table:table,legend:legend,again:redraw});}
     redraw();
     var to=null;window.addEventListener("resize",function(){clearTimeout(to);to=setTimeout(function(){if(Math.abs(plot.clientWidth-lastW)>8)redraw();},150);});
   }
@@ -82,6 +92,62 @@
       svg.appendChild(s("text",{x:x(t),y:y1+16,"text-anchor":"middle","font-size":12,fill:INK2},fmt(t)));});
   }
   function scale(d0,d1,r0,r1){return function(v){return r0+(v-d0)/(d1-d0)*(r1-r0);};}
+
+  /* 0. the court: pick where the students sit, or pick a school */
+  function court(D){
+    var sel={code:"visitor_end",school:""};
+    var BTN=[["visitor_end","Behind the visitors' second-half basket"],["home_end","Behind their first-half basket"],["both_ends","Behind both baskets"],["sideline","Along the sideline only"]];
+    var NOTE={"West Virginia":"Shown with last season's layout. The students moved behind the second-half basket this season.","Indiana":"Shown with last season's layout. Indiana changed its student seating this season."};
+    return {title:"Put the students anywhere. Visitors shoot about the same.",sub:"Pick where the students sit, or pick a school, and see how visiting teams shot at each basket. Games since 2021-22.",toggle:true,
+    source:"Source: ESPN play-by-play; student section locations coded by Disruptor Sports. Teams switch baskets at halftime.",
+    draw:function(c){
+      var types=D.types[c.who],list=D.arenas[c.who].slice().sort(function(a,b){return a.school<b.school?-1:1;});
+      var pick=null;if(sel.school){list.forEach(function(a){if(a.school===sel.school)pick=a;});if(!pick)sel.school="";}
+      var code=pick?pick.code:sel.code,row=pick;if(!row)types.forEach(function(t){if(t.code===code)row=t;});
+      c.plot.appendChild(h("p","Where do the students sit?","q"));
+      var pk=h("div",null,"pk");pk.setAttribute("role","group");pk.setAttribute("aria-label","Student section location");
+      BTN.forEach(function(b){var bt=h("button",b[1]);bt.type="button";bt.setAttribute("aria-pressed",(!pick&&b[0]===code)?"true":"false");bt.addEventListener("click",function(){sel.code=b[0];sel.school="";c.again();});pk.appendChild(bt);});
+      c.plot.appendChild(pk);
+      var sc=h("label",null,"sc");sc.appendChild(document.createTextNode("Or pick a school:"));var so=h("select");var o0=h("option","All arenas of this type");o0.value="";so.appendChild(o0);
+      list.forEach(function(a){var o=h("option",a.school);o.value=a.school;if(a.school===sel.school)o.selected=true;so.appendChild(o);});
+      so.addEventListener("change",function(){sel.school=so.value;c.again();});sc.appendChild(so);c.plot.appendChild(sc);
+
+      var w=c.w,nar=w<480,m=nar?38:46,cw=w-2*m,ch=Math.round(nar?cw*0.72:Math.min(cw*0.5,250)),top=30,sb=(code==="sideline")?40:4,H=top+ch+sb+6;
+      var svg=s("svg",{viewBox:"0 0 "+w+" "+H,width:w,height:H,role:"img","aria-label":"Diagram of a basketball court showing where the students sit and how visitors shot at each basket"});
+      var x0=m,x1=m+cw,y0=top,y1=top+ch,cy=top+ch/2,LINE="#9a9a9a",STU="#257de0";
+      function crowd(xa,ya,xb,yb){var gx=9,gy=9,g=s("g",{fill:STU});for(var yy=ya+4;yy<=yb-3;yy+=gy){for(var xx=xa+4+((Math.round((yy-ya)/gy)%2)?gx/2:0);xx<=xb-3;xx+=gx){g.appendChild(s("circle",{cx:xx,cy:yy,r:2.6}));}}svg.appendChild(g);}
+      var left=(code==="home_end"||code==="both_ends"),right=(code==="visitor_end"||code==="both_ends"),side=(code==="sideline");
+      if(left)crowd(2,y0+ch*0.12,x0-6,y1-ch*0.12);
+      if(right)crowd(x1+6,y0+ch*0.12,w-2,y1-ch*0.12);
+      if(side)crowd(x0+cw*0.2,y1+6,x1-cw*0.2,y1+sb);
+      svg.appendChild(s("rect",{x:x0,y:y0,width:cw,height:ch,fill:"#fbf7ef",stroke:LINE,"stroke-width":2}));
+      svg.appendChild(s("line",{x1:x0+cw/2,x2:x0+cw/2,y1:y0,y2:y1,stroke:LINE,"stroke-width":1.5}));
+      svg.appendChild(s("circle",{cx:x0+cw/2,cy:cy,r:ch*(nar?0.07:0.12),fill:"none",stroke:LINE,"stroke-width":1.5}));
+      var kw=cw*(nar?0.1:0.19),kh=ch*0.32;
+      [[x0,1],[x1,-1]].forEach(function(e){var xe=e[0],d=e[1];
+        svg.appendChild(s("rect",{x:d>0?xe:xe-kw,y:cy-kh/2,width:kw,height:kh,fill:"none",stroke:LINE,"stroke-width":1.5}));
+        svg.appendChild(s("line",{x1:xe+d*5,x2:xe+d*5,y1:cy-ch*0.07,y2:cy+ch*0.07,stroke:"#666","stroke-width":2.5}));
+        svg.appendChild(s("circle",{cx:xe+d*11,cy:cy,r:5,fill:"none",stroke:"#f47230","stroke-width":2.5}));});
+      var a=pct(row.h1),b=pct(row.h2),big=nar?23:34;
+      function num(xc,lab,v,p,stu){svg.appendChild(s("text",{x:xc,y:cy-big*0.55,"text-anchor":"middle","font-size":12.5,fill:INK2},lab));
+        var t=s("text",{x:xc,y:cy+big*0.5,"text-anchor":"middle","font-size":big,"font-weight":700,fill:INK},f1(v)+"%");svg.appendChild(t);
+        if(!nar)svg.appendChild(s("text",{x:xc,y:cy+big*0.5+18,"text-anchor":"middle","font-size":12,fill:INK2},ma(p)));
+        var hit=s("rect",{x:xc-cw*0.14,y:cy-big,width:cw*0.28,height:big*2+14,fill:"transparent"});c.bind(hit,[lab,f1(v)+"% ("+ma(p)+")",stu?"Students sit behind this basket":"No student section behind this basket"]);svg.appendChild(hit);}
+      num(x0+cw*(nar?0.29:0.31),nar?"First half":"Visitors, first half",a,row.h1,left);num(x0+cw*(nar?0.71:0.69),nar?"Second half":"Visitors, second half",b,row.h2,right);
+      svg.appendChild(s("text",{x:x0,y:top-10,"font-size":12.5,fill:INK2},nar?"\u2190 visitors, 1st half":"\u2190 visitors shoot here before halftime"));
+      svg.appendChild(s("text",{x:x1,y:top-10,"text-anchor":"end","font-size":12.5,fill:INK2},nar?"2nd half \u2192":"and here after \u2192"));
+      c.plot.appendChild(svg);
+      c.legend([{color:STU,label:"Student section"}]);
+      var ans=h("p",null,"ans");function add(t,bold){ans.appendChild(bold?h("b",t):document.createTextNode(t));}
+      var who=pick?("At "+pick.school+", visitors"):"Visitors";
+      if(code==="visitor_end"){add(who+" made ");add(f1(b)+"%",1);add(" shooting at the students and ");add(f1(a)+"%",1);add(" at the other basket.");}
+      else if(code==="home_end"){add(who+" made ");add(f1(a)+"%",1);add(" shooting at the students and ");add(f1(b)+"%",1);add(" at the other basket.");}
+      else if(code==="both_ends"){add("Students at both baskets. "+who+" made ");add(f1(a)+"%",1);add(" at one and ");add(f1(b)+"%",1);add(" at the other.");}
+      else{add("No students behind either basket. "+who+" made ");add(f1(a)+"%",1);add(" at one and ");add(f1(b)+"%",1);add(" at the other.");}
+      c.plot.appendChild(ans);
+      c.plot.appendChild(h("p",pick?(pick.games+" "+c.who.toLowerCase()+"'s games."+(NOTE[pick.school]?" "+NOTE[pick.school]:"")):(row.arenas+" arenas, "+(row.h1[1]+row.h2[1]).toLocaleString("en-US")+" free throws in "+c.who.toLowerCase()+"'s games."),"sm"));
+      c.table(["Students sit","Arenas","First half","Second half"],types.map(function(r){return [r.label,String(r.arenas),f1(pct(r.h1))+"%",f1(pct(r.h2))+"%"];}));
+    }};}
 
   /* 1. first half vs second half, by where the students sit */
   function byType(D){return {title:"Where the students sit does not predict how visitors shoot after halftime",sub:"Visiting teams' free throw percentage by half, 2021-22 to now, grouped by student section location.",toggle:true,
@@ -99,46 +165,66 @@
       c.table(["Students sit","Arenas","First half","Second half","Change"],rows.map(function(r){var a=pct(r.h1),b=pct(r.h2);return [r.label,String(r.arenas),f1(a)+"%",f1(b)+"%",sgn(b-a)];}));
     }};}
 
-  /* 2. every arena */
-  function arenas(D){return {title:"Arena by arena, the four groups overlap almost completely",sub:"Each dot is one arena. Position shows how much better or worse visitors shot after halftime than before it, 2021-22 to now.",toggle:true,
-    source:"The black line and \"avg\" give each group's combined change. Arenas with at least 150 visitor attempts in each half. Hover or tap a dot for the school.",
-    draw:function(c){var all=D.arenas[c.who],codes=["visitor_end","home_end","both_ends","sideline"],names={};D.types[c.who].forEach(function(t){names[t.code]=t.label;});
-      var w=c.w,bandH=78,top=6,H=top+codes.length*bandH+28,svg=s("svg",{viewBox:"0 0 "+w+" "+H,width:w,height:H,role:"group","aria-label":"Change in visitor free throw percentage after halftime, by arena"});
-      var x=scale(-12,12,16,w-16);axis(svg,x,[-12,-8,-4,0,4,8,12],top,top+codes.length*bandH,function(t){return (t>0?"+":t<0?"−":"")+Math.abs(t);},true);
-      var R=w<480?5:6;
-      codes.forEach(function(code,i){var grp=all.filter(function(a){return a.code===code;}).map(function(a){var d=pct(a.h2)-pct(a.h1);return {a:a,d:Math.max(-12,Math.min(12,d)),raw:d};}).sort(function(p,q){return p.d-q.d;});
-        var base=top+i*bandH+50,col=COL[code];
-        svg.appendChild(s("text",{x:16,y:top+i*bandH+16,"font-size":13.5,"font-weight":600,fill:INK},names[code]));
-        var placed=[];
-        grp.forEach(function(p){var px=x(p.d),lvl=0;for(;;){var y=base-lvl*(2*R+1)*(lvl%2?1:1);var yy=base+(lvl===0?0:(lvl%2?-1:1)*Math.ceil(lvl/2)*(2*R+1));var hit=placed.some(function(q){return Math.abs(q.x-px)<2*R+1&&q.y===yy;});if(!hit){placed.push({x:px,y:yy});p.y=yy;break;}lvl++;if(lvl>6){p.y=yy;break;}}
-          var dot=s("circle",{cx:px,cy:p.y,r:R,fill:col,stroke:SURF,"stroke-width":2});
-          c.bind(dot,[p.a.school,"First half: "+f1(pct(p.a.h1))+"% ("+ma(p.a.h1)+")","Second half: "+f1(pct(p.a.h2))+"% ("+ma(p.a.h2)+")","Change: "+sgn(p.raw)+" points"]);svg.appendChild(dot);});
-        var m1=0,a1=0,m2=0,a2=0;grp.forEach(function(p){m1+=p.a.h1[0];a1+=p.a.h1[1];m2+=p.a.h2[0];a2+=p.a.h2[1];});var avg=100*m2/a2-100*m1/a1;
-        svg.appendChild(s("line",{x1:x(avg),x2:x(avg),y1:base-26,y2:base+26,stroke:INK,"stroke-width":2}));
-        svg.appendChild(s("text",{x:w-16,y:top+i*bandH+16,"text-anchor":"end","font-size":12,fill:INK2},"avg "+sgn(avg)));
+  /* 2. every arena, ranked */
+  var SHORT={visitor_end:"Behind visitors' second-half basket",home_end:"Behind their first-half basket",both_ends:"Behind both baskets",sideline:"Sideline only"};
+  function arenas(D){
+    var st={all:false,school:""};
+    return {title:"Every arena we tracked, ranked by how visitors shot",sub:"Visiting teams' free throw percentage since 2021-22, lowest first. Colors show where the students sit. Blue, for students behind the visitors' second-half basket, turns up at both ends of the list.",toggle:true,
+    source:"Source: ESPN play-by-play. Each arena has roughly 1,000 to 1,500 visitor free throws, so gaps of a point or two between neighbors are within chance. Tap a dot for details.",
+    draw:function(c){
+      var list=D.arenas[c.who].map(function(a){return {a:a,v:100*(a.h1[0]+a.h2[0])/(a.h1[1]+a.h2[1])};}).sort(function(x,y){return x.v-y.v;});
+      var n=list.length;list.forEach(function(r,i){r.rank=i+1;});
+      if(st.school&&!list.some(function(r){return r.a.school===st.school;}))st.school="";
+      var bar=h("div",null,"sc");var lab=h("label");lab.appendChild(document.createTextNode("Find a school: "));var so=h("select");var o0=h("option","None");o0.value="";so.appendChild(o0);
+      list.slice().sort(function(x,y){return x.a.school<y.a.school?-1:1;}).forEach(function(r){var o=h("option",r.a.school);o.value=r.a.school;if(r.a.school===st.school)o.selected=true;so.appendChild(o);});
+      so.addEventListener("change",function(){st.school=so.value;if(st.school)st.all=true;c.again();});lab.appendChild(so);bar.appendChild(lab);c.plot.appendChild(bar);
+      var show=st.all?list:list.slice(0,10).concat([null]).concat(list.slice(n-10));
+      var w=c.w,nar=w<480,rowH=26,top=22,nameW=nar?118:170,H=top+show.length*rowH+26,svg=s("svg",{viewBox:"0 0 "+w+" "+H,width:w,height:H,role:"group","aria-label":"Arenas ranked by visiting teams' free throw percentage"});
+      var lo=62,hi=78,x=scale(lo,hi,nameW+14,w-46);axis(svg,x,nar?[62,66,70,74,78]:[62,64,66,68,70,72,74,76,78],top,top+show.length*rowH,function(t){return t+"%";});
+      svg.appendChild(s("text",{x:0,y:12,"font-size":12,fill:INK2},"Toughest for visitors"));
+      show.forEach(function(r,i){var y=top+i*rowH+rowH/2;
+        if(!r){svg.appendChild(s("text",{x:0,y:y+4,"font-size":12.5,fill:INK2},"… "+(n-20)+" more arenas in between"));return;}
+        var on=r.a.school===st.school;
+        if(on)svg.appendChild(s("rect",{x:0,y:y-rowH/2+1,width:w,height:rowH-2,fill:"#f3f0e6"}));
+        svg.appendChild(s("text",{x:0,y:y+4.5,"font-size":13,"font-weight":on?700:400,fill:INK},r.rank+". "+r.a.school));
+        var d=s("circle",{cx:x(Math.max(lo,Math.min(hi,r.v))),cy:y,r:on?8:6.5,fill:COL[r.a.code],stroke:on?INK:SURF,"stroke-width":2});
+        c.bind(d,[r.a.school+": "+f1(r.v)+"%","Students sit: "+SHORT[r.a.code].toLowerCase(),"First half "+f1(pct(r.a.h1))+"%, second half "+f1(pct(r.a.h2))+"%",(r.a.h1[1]+r.a.h2[1]).toLocaleString("en-US")+" free throws in "+r.a.games+" games"]);svg.appendChild(d);
+        svg.appendChild(s("text",{x:w,y:y+4.5,"text-anchor":"end","font-size":12.5,"font-weight":on?700:400,fill:INK},f1(r.v)+"%"));
       });
-      svg.appendChild(s("text",{x:16,y:H-0.5,"font-size":12,fill:INK2},"← worse after halftime"));
-      svg.appendChild(s("text",{x:w-16,y:H-0.5,"text-anchor":"end","font-size":12,fill:INK2},"better after halftime →"));
-      c.plot.appendChild(svg);c.legend([]);
-      c.table(["School","Students sit","First half","Second half","Change"],all.map(function(a){return [a.school,names[a.code],f1(pct(a.h1))+"%",f1(pct(a.h2))+"%",sgn(pct(a.h2)-pct(a.h1))];}));
+      svg.appendChild(s("text",{x:0,y:H-2,"font-size":12,fill:INK2},"Easiest for visitors"));
+      c.plot.appendChild(svg);
+      var pk=h("div",null,"pk");var bt=h("button",st.all?"Show only the top and bottom 10":"Show all "+n+" arenas");bt.type="button";bt.addEventListener("click",function(){st.all=!st.all;if(!st.all)st.school="";c.again();});pk.appendChild(bt);pk.style.marginTop="8px";c.plot.appendChild(pk);
+      c.legend(["visitor_end","home_end","both_ends","sideline"].map(function(k){return {color:COL[k],label:SHORT[k]};}));
+      c.table(["Rank","School","Students sit","Visitors' FT%","First half","Second half"],list.map(function(r){return [String(r.rank),r.a.school,SHORT[r.a.code],f1(r.v)+"%",f1(pct(r.a.h1))+"%",f1(pct(r.a.h2))+"%"];}));
     }};}
 
   /* 3. schools that moved their students */
-  function movers(D){return {title:"When schools moved their students, results went both ways",sub:"Visitors' free throw percentage at one basket before and after a school changed who sits behind it.",toggle:true,
-    source:"Before and after periods run from 2005-06 to now and differ in length. Schools that moved this season have only a few games after the move.",
-    draw:function(c){var rows=D.movers[c.who],w=c.w,rowH=64,top=6,H=top+rows.length*rowH+28,svg=s("svg",{viewBox:"0 0 "+w+" "+H,width:w,height:H,role:"group","aria-label":"Visitor free throw percentage before and after student section moves"});
-      var x=scale(56,80,16,w-16);axis(svg,x,[56,60,64,68,72,76,80],top,top+rows.length*rowH,function(t){return t+"%";});
-      var word={arrived:"students arrived behind this basket",left:"students left this basket",same:"no change at this basket"};
-      rows.forEach(function(r,i){var y=top+i*rowH+48,a=pct(r.before),b=pct(r.after),col=COL[r.what];
-        svg.appendChild(s("text",{x:16,y:top+i*rowH+16,"font-size":13.5,"font-weight":600,fill:INK},r.school+", "+r.half));
-        svg.appendChild(s("text",{x:16,y:top+i*rowH+32,"font-size":12,fill:INK2},word[r.what]+", "+r.season));
-        svg.appendChild(s("line",{x1:x(a),x2:x(b),y1:y,y2:y,stroke:col,"stroke-width":2}));
-        var d1=s("circle",{cx:x(a),cy:y,r:6.5,fill:SURF,stroke:col,"stroke-width":3});c.bind(d1,[r.school+", "+r.half,"Before: "+f1(a)+"% ("+ma(r.before)+")",r.seasons_before+" seasons of data"]);svg.appendChild(d1);
-        var d2=s("circle",{cx:x(b),cy:y,r:7.5,fill:col,stroke:SURF,"stroke-width":2});c.bind(d2,[r.school+", "+r.half,"After: "+f1(b)+"% ("+ma(r.after)+")",r.seasons_after+(r.seasons_after===1?" season":" seasons")+" of data","Change: "+sgn(b-a)+" points"]);svg.appendChild(d2);
+  function movers(D){return {title:"When schools moved their students, visitors did not reliably shoot worse",sub:"Visitors' free throw percentage at one basket, before and after the students moved. Arrows point from before to after.",toggle:true,
+    source:"Source: ESPN play-by-play, 2005-06 to now. Before and after periods differ in length. Tap an arrow for the counts.",
+    draw:function(c){var all=D.movers[c.who],rows=all.filter(function(r){return r.what!=="same";});
+      function other(r){var o=null;all.forEach(function(q){if(q.school===r.school&&q.what==="same")o=q;});return o;}
+      rows.sort(function(p,q){return (p.after[1]<200?1:0)-(q.after[1]<200?1:0);});
+      var w=c.w,nar=w<480,top=4;function rh(r){return 78+(nar?16:0)+(other(r)?16:0)+((nar&&r.after[1]<200)?16:0);}var H=top+24;rows.forEach(function(r){H+=rh(r);});var svg=s("svg",{viewBox:"0 0 "+w+" "+H,width:w,height:H,role:"group","aria-label":"Visitor free throw percentage before and after student section moves"}),yc=top;
+      var lo=54,hi=78,x=scale(lo,hi,14,w-14);
+      var defs=s("defs",{});[["arrived",COL.arrived],["left",COL.left]].forEach(function(m){var mk=s("marker",{id:"ftc-ar-"+m[0],viewBox:"0 0 10 10",refX:8,refY:5,markerUnits:"userSpaceOnUse",markerWidth:12,markerHeight:12,orient:"auto-start-reverse"});mk.appendChild(s("path",{d:"M0,0 L10,5 L0,10 z",fill:m[1]}));defs.appendChild(mk);});svg.appendChild(defs);
+      rows.forEach(function(r,i){var rowH=rh(r),y0=yc;yc+=rowH;var a=pct(r.before),b=pct(r.after),col=COL[r.what],small=r.after[1]<200,o=other(r),ty=y0+16;
+        var d=b-a,dir=Math.abs(d)<0.05?"no change":((d<0?"down ":"up ")+Math.abs(d).toFixed(1)+" points");
+        var head=r.school+", "+r.season+": students moved "+(r.what==="arrived"?"behind":"away from")+" the "+r.half.replace(" half","-half")+" basket";
+        if(nar){svg.appendChild(s("text",{x:0,y:ty,"font-size":13.5,"font-weight":700,fill:INK},r.school+", "+r.season));ty+=16;svg.appendChild(s("text",{x:0,y:ty,"font-size":12.5,fill:INK},"Students moved "+(r.what==="arrived"?"behind":"away from")+" the "+r.half.replace(" half","-half")+" basket"));}
+        else svg.appendChild(s("text",{x:0,y:ty,"font-size":13.5,"font-weight":700,fill:INK},head));
+        ty+=17;svg.appendChild(s("text",{x:0,y:ty,"font-size":13,fill:INK},f1(a)+"% before, "+f1(b)+"% after ("+dir+")"+((small&&!nar)?". Only "+r.after[1]+" free throws so far.":"")));if(small&&nar){ty+=16;svg.appendChild(s("text",{x:0,y:ty,"font-size":12.5,fill:INK},"Only "+r.after[1]+" free throws so far."));}
+        if(o){ty+=16;svg.appendChild(s("text",{x:0,y:ty,"font-size":12,fill:INK2},"Other basket, no seating change: "+f1(pct(o.before))+"% to "+f1(pct(o.after))+"%"));}
+        var y=y0+rowH-20;
+        svg.appendChild(s("line",{x1:x(lo),x2:x(hi),y1:y,y2:y,stroke:GRID,"stroke-width":1}));
+        [56,60,64,68,72,76].forEach(function(t){svg.appendChild(s("line",{x1:x(t),x2:x(t),y1:y-3,y2:y+3,stroke:"#c9c9c9","stroke-width":1}));if(i===rows.length-1)svg.appendChild(s("text",{x:x(t),y:y+20,"text-anchor":"middle","font-size":12,fill:INK2},t+"%"));});
+        var ln=s("line",{x1:x(a),x2:x(b),y1:y,y2:y,stroke:col,"stroke-width":small?2:3.5,"marker-end":"url(#ftc-ar-"+r.what+")"});if(small)ln.setAttribute("stroke-dasharray","5 4");svg.appendChild(ln);
+        svg.appendChild(s("circle",{cx:x(a),cy:y,r:4.5,fill:SURF,stroke:col,"stroke-width":2.5}));
+        var hit=s("rect",{x:Math.min(x(a),x(b))-12,y:y-12,width:Math.abs(x(b)-x(a))+24,height:24,fill:"transparent"});
+        c.bind(hit,[r.school+", "+r.half+" basket","Before: "+f1(a)+"% ("+ma(r.before)+"), "+r.seasons_before+" seasons","After: "+f1(b)+"% ("+ma(r.after)+"), "+r.seasons_after+(r.seasons_after===1?" season":" seasons")]);svg.appendChild(hit);
       });
       c.plot.appendChild(svg);
-      c.legend([{color:"#666",hollow:true,label:"Before the move"},{color:"#666",label:"After the move"},{color:COL.arrived,label:"Students arrived behind this basket"},{color:COL.left,label:"Students left"},{color:COL.same,label:"Unchanged basket, for comparison"}]);
-      c.table(["School and half","What changed","Before","After","Change","Attempts after"],rows.map(function(r){var a=pct(r.before),b=pct(r.after);return [r.school+", "+r.half,word[r.what]+" ("+r.season+")",f1(a)+"%",f1(b)+"%",sgn(b-a),r.after[1].toLocaleString("en-US")];}));
+      c.legend([{color:COL.arrived,label:"Students moved behind this basket"},{color:COL.left,label:"Students moved away"}]);
+      c.table(["School","Basket","What changed","Before","After","Change","Free throws after"],all.map(function(r){var a=pct(r.before),b=pct(r.after);return [r.school+" ("+r.season+")",r.half,r.what==="arrived"?"Students moved behind it":r.what==="left"?"Students moved away":"No change",f1(a)+"%",f1(b)+"%",sgn(b-a),r.after[1].toLocaleString("en-US")];}));
     }};}
 
   /* 4. the estimates */
@@ -159,7 +245,7 @@
       c.table(["Comparison","Estimate","Low end","High end"],rows.map(function(r){return [r.label,sgn(r.v[0]),sgn(r.v[1]),sgn(r.v[2])];}));
     }};}
 
-  var builders={bytype:byType,arenas:arenas,movers:movers,estimates:estimates};
+  var builders={court:court,bytype:byType,arenas:arenas,movers:movers,estimates:estimates};
   fetch(DATA_URL,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(D){
     hosts.forEach(function(host){var b=builders[host.getAttribute("data-chart")];if(b)frame(host,b(D));});
   }).catch(function(){hosts.forEach(function(host){host.textContent="This chart is temporarily unavailable.";});});
