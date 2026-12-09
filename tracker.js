@@ -25,7 +25,7 @@
     ".wvsn-ft th{font-weight:700 !important;color:#1a1a1a;white-space:normal;vertical-align:bottom;line-height:1.25;border-bottom:2px solid #1a1a1a}",
     ".wvsn-ft th.l,.wvsn-ft td.l{text-align:left}",
     ".wvsn-ft td.w{white-space:normal;min-width:11em}",
-    ".wvsn-ft tr.k td{font-weight:700}",
+    ".wvsn-ft tr.k td{background:#f6f3e7;font-weight:700}",
     ".wvsn-ft .s{display:block;font-size:.82em;font-weight:400;color:#666}",
     ".wvsn-ft th button{all:unset;cursor:pointer;display:inline-block;font:inherit;font-weight:700;color:inherit}",
     ".wvsn-ft th button:hover,.wvsn-ft th button:focus-visible{text-decoration:underline}",
