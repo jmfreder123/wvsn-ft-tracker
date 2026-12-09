@@ -104,7 +104,7 @@
     why.appendChild(el("p","Before this season, West Virginia moved its student section at Hope Coliseum from the sideline to the seats behind the basket visiting teams shoot at in the second half. The athletic department said the goal was a hostile second-half environment for opponents."));
     why.appendChild(el("p","Free throws are the simplest place to look for an effect, because a visiting shooter stands alone at the line facing those seats. This page counts every free throw visiting teams take in Morgantown, split by half, and compares it with last season and with how the same opponents shoot everywhere else."));
     why.appendChild(el("p","A handful of games is a small sample, and a few makes or misses can move these percentages by several points. The numbers update the morning after each home game."));
-    var rel=el("p");rel.appendChild(el("strong","Related: "));var a=el("a","Is Hope Coliseum\u2019s student section move making a difference this season?");a.href=STORY_URL;rel.appendChild(a);why.appendChild(rel);
+    var rel=el("p","John Boggess ");var a=el("a","wrote about the move");a.href=STORY_URL;rel.appendChild(a);rel.appendChild(document.createTextNode(" on Dec. 8."));why.appendChild(rel);
     root.appendChild(why);
     root.appendChild(el("p","Every number on this page is a free throw by a visiting team. West Virginia's own free throws are not counted."+(d.through?" Through games of "+longDate(d.through)+".":""),"upd"));
 
