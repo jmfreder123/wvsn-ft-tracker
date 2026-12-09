@@ -1,0 +1,1932 @@
+{
+ "types": {
+  "Men": [
+   {
+    "code": "visitor_end",
+    "label": "Behind the visitors' second-half basket",
+    "arenas": 24,
+    "h1": [
+     8575,
+     12133
+    ],
+    "h2": [
+     15103,
+     21397
+    ]
+   },
+   {
+    "code": "home_end",
+    "label": "Behind the visitors' first-half basket",
+    "arenas": 6,
+    "h1": [
+     2177,
+     3076
+    ],
+    "h2": [
+     3815,
+     5343
+    ]
+   },
+   {
+    "code": "both_ends",
+    "label": "Behind both baskets",
+    "arenas": 20,
+    "h1": [
+     7133,
+     9873
+    ],
+    "h2": [
+     11946,
+     16880
+    ]
+   },
+   {
+    "code": "sideline",
+    "label": "Along the sideline only",
+    "arenas": 7,
+    "h1": [
+     2443,
+     3578
+    ],
+    "h2": [
+     4663,
+     6565
+    ]
+   }
+  ],
+  "Women": [
+   {
+    "code": "visitor_end",
+    "label": "Behind the visitors' second-half basket",
+    "arenas": 24,
+    "h1": [
+     7424,
+     10619
+    ],
+    "h2": [
+     13009,
+     18547
+    ]
+   },
+   {
+    "code": "home_end",
+    "label": "Behind the visitors' first-half basket",
+    "arenas": 4,
+    "h1": [
+     1307,
+     1858
+    ],
+    "h2": [
+     2240,
+     3260
+    ]
+   },
+   {
+    "code": "both_ends",
+    "label": "Behind both baskets",
+    "arenas": 18,
+    "h1": [
+     5702,
+     7984
+    ],
+    "h2": [
+     9969,
+     13972
+    ]
+   },
+   {
+    "code": "sideline",
+    "label": "Along the sideline only",
+    "arenas": 7,
+    "h1": [
+     2215,
+     3221
+    ],
+    "h2": [
+     3944,
+     5658
+    ]
+   }
+  ]
+ },
+ "arenas": {
+  "Men": [
+   {
+    "school": "Arizona",
+    "code": "visitor_end",
+    "h1": [
+     367,
+     509
+    ],
+    "games": 87,
+    "h2": [
+     524,
+     803
+    ]
+   },
+   {
+    "school": "Arizona State",
+    "code": "visitor_end",
+    "h1": [
+     364,
+     492
+    ],
+    "games": 79,
+    "h2": [
+     615,
+     860
+    ]
+   },
+   {
+    "school": "BYU",
+    "code": "visitor_end",
+    "h1": [
+     364,
+     516
+    ],
+    "games": 86,
+    "h2": [
+     543,
+     816
+    ]
+   },
+   {
+    "school": "Clemson",
+    "code": "visitor_end",
+    "h1": [
+     298,
+     425
+    ],
+    "games": 87,
+    "h2": [
+     651,
+     872
+    ]
+   },
+   {
+    "school": "Georgia Tech",
+    "code": "visitor_end",
+    "h1": [
+     406,
+     612
+    ],
+    "games": 97,
+    "h2": [
+     745,
+     1050
+    ]
+   },
+   {
+    "school": "Indiana",
+    "code": "visitor_end",
+    "h1": [
+     370,
+     532
+    ],
+    "games": 87,
+    "h2": [
+     649,
+     912
+    ]
+   },
+   {
+    "school": "Iowa",
+    "code": "visitor_end",
+    "h1": [
+     345,
+     482
+    ],
+    "games": 91,
+    "h2": [
+     701,
+     1018
+    ]
+   },
+   {
+    "school": "LSU",
+    "code": "visitor_end",
+    "h1": [
+     465,
+     664
+    ],
+    "games": 95,
+    "h2": [
+     786,
+     1107
+    ]
+   },
+   {
+    "school": "Louisville",
+    "code": "visitor_end",
+    "h1": [
+     364,
+     505
+    ],
+    "games": 88,
+    "h2": [
+     641,
+     943
+    ]
+   },
+   {
+    "school": "Missouri",
+    "code": "visitor_end",
+    "h1": [
+     470,
+     645
+    ],
+    "games": 97,
+    "h2": [
+     863,
+     1192
+    ]
+   },
+   {
+    "school": "Ohio State",
+    "code": "visitor_end",
+    "h1": [
+     395,
+     550
+    ],
+    "games": 92,
+    "h2": [
+     689,
+     955
+    ]
+   },
+   {
+    "school": "Oklahoma",
+    "code": "visitor_end",
+    "h1": [
+     340,
+     470
+    ],
+    "games": 89,
+    "h2": [
+     629,
+     902
+    ]
+   },
+   {
+    "school": "Oregon",
+    "code": "visitor_end",
+    "h1": [
+     375,
+     522
+    ],
+    "games": 91,
+    "h2": [
+     691,
+     923
+    ]
+   },
+   {
+    "school": "Rutgers",
+    "code": "visitor_end",
+    "h1": [
+     311,
+     460
+    ],
+    "games": 87,
+    "h2": [
+     584,
+     849
+    ]
+   },
+   {
+    "school": "South Carolina",
+    "code": "visitor_end",
+    "h1": [
+     396,
+     568
+    ],
+    "games": 89,
+    "h2": [
+     689,
+     1010
+    ]
+   },
+   {
+    "school": "TCU",
+    "code": "visitor_end",
+    "h1": [
+     320,
+     481
+    ],
+    "games": 89,
+    "h2": [
+     522,
+     766
+    ]
+   },
+   {
+    "school": "Texas Tech",
+    "code": "visitor_end",
+    "h1": [
+     337,
+     522
+    ],
+    "games": 89,
+    "h2": [
+     612,
+     891
+    ]
+   },
+   {
+    "school": "UCF",
+    "code": "visitor_end",
+    "h1": [
+     411,
+     575
+    ],
+    "games": 95,
+    "h2": [
+     776,
+     1076
+    ]
+   },
+   {
+    "school": "UCLA",
+    "code": "visitor_end",
+    "h1": [
+     378,
+     536
+    ],
+    "games": 88,
+    "h2": [
+     648,
+     920
+    ]
+   },
+   {
+    "school": "Virginia",
+    "code": "visitor_end",
+    "h1": [
+     291,
+     397
+    ],
+    "games": 87,
+    "h2": [
+     547,
+     737
+    ]
+   },
+   {
+    "school": "Wake Forest",
+    "code": "visitor_end",
+    "h1": [
+     426,
+     581
+    ],
+    "games": 93,
+    "h2": [
+     716,
+     981
+    ]
+   },
+   {
+    "school": "Washington",
+    "code": "visitor_end",
+    "h1": [
+     425,
+     581
+    ],
+    "games": 88,
+    "h2": [
+     657,
+     920
+    ]
+   },
+   {
+    "school": "Wisconsin",
+    "code": "visitor_end",
+    "h1": [
+     335,
+     473
+    ],
+    "games": 86,
+    "h2": [
+     606,
+     864
+    ]
+   },
+   {
+    "school": "Arkansas",
+    "code": "home_end",
+    "h1": [
+     439,
+     630
+    ],
+    "games": 89,
+    "h2": [
+     716,
+     1028
+    ]
+   },
+   {
+    "school": "Baylor",
+    "code": "home_end",
+    "h1": [
+     339,
+     501
+    ],
+    "games": 82,
+    "h2": [
+     587,
+     815
+    ]
+   },
+   {
+    "school": "Kentucky",
+    "code": "home_end",
+    "h1": [
+     422,
+     578
+    ],
+    "games": 93,
+    "h2": [
+     724,
+     1012
+    ]
+   },
+   {
+    "school": "Mississippi State",
+    "code": "home_end",
+    "h1": [
+     393,
+     539
+    ],
+    "games": 81,
+    "h2": [
+     570,
+     797
+    ]
+   },
+   {
+    "school": "North Carolina",
+    "code": "home_end",
+    "h1": [
+     287,
+     389
+    ],
+    "games": 85,
+    "h2": [
+     581,
+     799
+    ]
+   },
+   {
+    "school": "Syracuse",
+    "code": "home_end",
+    "h1": [
+     297,
+     439
+    ],
+    "games": 88,
+    "h2": [
+     637,
+     892
+    ]
+   },
+   {
+    "school": "Auburn",
+    "code": "both_ends",
+    "h1": [
+     448,
+     636
+    ],
+    "games": 85,
+    "h2": [
+     797,
+     1101
+    ]
+   },
+   {
+    "school": "Cincinnati",
+    "code": "both_ends",
+    "h1": [
+     408,
+     549
+    ],
+    "games": 99,
+    "h2": [
+     662,
+     936
+    ]
+   },
+   {
+    "school": "Duke",
+    "code": "both_ends",
+    "h1": [
+     307,
+     413
+    ],
+    "games": 86,
+    "h2": [
+     519,
+     721
+    ]
+   },
+   {
+    "school": "Illinois",
+    "code": "both_ends",
+    "h1": [
+     330,
+     472
+    ],
+    "games": 87,
+    "h2": [
+     500,
+     733
+    ]
+   },
+   {
+    "school": "Iowa State",
+    "code": "both_ends",
+    "h1": [
+     403,
+     564
+    ],
+    "games": 88,
+    "h2": [
+     584,
+     843
+    ]
+   },
+   {
+    "school": "Kansas",
+    "code": "both_ends",
+    "h1": [
+     350,
+     512
+    ],
+    "games": 85,
+    "h2": [
+     555,
+     796
+    ]
+   },
+   {
+    "school": "Maryland",
+    "code": "both_ends",
+    "h1": [
+     387,
+     529
+    ],
+    "games": 91,
+    "h2": [
+     652,
+     886
+    ]
+   },
+   {
+    "school": "Miami",
+    "code": "both_ends",
+    "h1": [
+     312,
+     428
+    ],
+    "games": 90,
+    "h2": [
+     580,
+     843
+    ]
+   },
+   {
+    "school": "Michigan",
+    "code": "both_ends",
+    "h1": [
+     351,
+     457
+    ],
+    "games": 81,
+    "h2": [
+     567,
+     813
+    ]
+   },
+   {
+    "school": "Michigan State",
+    "code": "both_ends",
+    "h1": [
+     355,
+     500
+    ],
+    "games": 85,
+    "h2": [
+     664,
+     949
+    ]
+   },
+   {
+    "school": "NC State",
+    "code": "both_ends",
+    "h1": [
+     440,
+     602
+    ],
+    "games": 86,
+    "h2": [
+     650,
+     923
+    ]
+   },
+   {
+    "school": "Northwestern",
+    "code": "both_ends",
+    "h1": [
+     401,
+     559
+    ],
+    "games": 90,
+    "h2": [
+     722,
+     1002
+    ]
+   },
+   {
+    "school": "Oklahoma State",
+    "code": "both_ends",
+    "h1": [
+     406,
+     554
+    ],
+    "games": 96,
+    "h2": [
+     738,
+     1028
+    ]
+   },
+   {
+    "school": "Ole Miss",
+    "code": "both_ends",
+    "h1": [
+     422,
+     582
+    ],
+    "games": 86,
+    "h2": [
+     674,
+     944
+    ]
+   },
+   {
+    "school": "Penn State",
+    "code": "both_ends",
+    "h1": [
+     267,
+     365
+    ],
+    "games": 67,
+    "h2": [
+     526,
+     700
+    ]
+   },
+   {
+    "school": "Purdue",
+    "code": "both_ends",
+    "h1": [
+     302,
+     419
+    ],
+    "games": 84,
+    "h2": [
+     534,
+     738
+    ]
+   },
+   {
+    "school": "Tennessee",
+    "code": "both_ends",
+    "h1": [
+     354,
+     492
+    ],
+    "games": 71,
+    "h2": [
+     554,
+     812
+    ]
+   },
+   {
+    "school": "Texas",
+    "code": "both_ends",
+    "h1": [
+     418,
+     588
+    ],
+    "games": 90,
+    "h2": [
+     706,
+     1041
+    ]
+   },
+   {
+    "school": "Texas A&M",
+    "code": "both_ends",
+    "h1": [
+     450,
+     619
+    ],
+    "games": 88,
+    "h2": [
+     702,
+     982
+    ]
+   },
+   {
+    "school": "Alabama",
+    "code": "sideline",
+    "h1": [
+     390,
+     589
+    ],
+    "games": 82,
+    "h2": [
+     750,
+     1068
+    ]
+   },
+   {
+    "school": "Florida",
+    "code": "sideline",
+    "h1": [
+     347,
+     518
+    ],
+    "games": 84,
+    "h2": [
+     689,
+     982
+    ]
+   },
+   {
+    "school": "Georgia",
+    "code": "sideline",
+    "h1": [
+     290,
+     408
+    ],
+    "games": 60,
+    "h2": [
+     451,
+     628
+    ]
+   },
+   {
+    "school": "Houston",
+    "code": "sideline",
+    "h1": [
+     339,
+     518
+    ],
+    "games": 90,
+    "h2": [
+     674,
+     978
+    ]
+   },
+   {
+    "school": "Kansas State",
+    "code": "sideline",
+    "h1": [
+     332,
+     490
+    ],
+    "games": 86,
+    "h2": [
+     645,
+     937
+    ]
+   },
+   {
+    "school": "Vanderbilt",
+    "code": "sideline",
+    "h1": [
+     419,
+     576
+    ],
+    "games": 95,
+    "h2": [
+     828,
+     1102
+    ]
+   },
+   {
+    "school": "West Virginia",
+    "code": "sideline",
+    "h1": [
+     326,
+     479
+    ],
+    "games": 85,
+    "h2": [
+     626,
+     870
+    ]
+   }
+  ],
+  "Women": [
+   {
+    "school": "Arizona",
+    "code": "visitor_end",
+    "h1": [
+     369,
+     522
+    ],
+    "games": 82,
+    "h2": [
+     571,
+     821
+    ]
+   },
+   {
+    "school": "Arizona State",
+    "code": "visitor_end",
+    "h1": [
+     313,
+     463
+    ],
+    "games": 73,
+    "h2": [
+     537,
+     746
+    ]
+   },
+   {
+    "school": "BYU",
+    "code": "visitor_end",
+    "h1": [
+     354,
+     485
+    ],
+    "games": 83,
+    "h2": [
+     577,
+     849
+    ]
+   },
+   {
+    "school": "Clemson",
+    "code": "visitor_end",
+    "h1": [
+     272,
+     429
+    ],
+    "games": 83,
+    "h2": [
+     473,
+     666
+    ]
+   },
+   {
+    "school": "Georgia Tech",
+    "code": "visitor_end",
+    "h1": [
+     272,
+     418
+    ],
+    "games": 85,
+    "h2": [
+     482,
+     678
+    ]
+   },
+   {
+    "school": "Indiana",
+    "code": "visitor_end",
+    "h1": [
+     252,
+     371
+    ],
+    "games": 82,
+    "h2": [
+     518,
+     756
+    ]
+   },
+   {
+    "school": "Iowa",
+    "code": "visitor_end",
+    "h1": [
+     277,
+     382
+    ],
+    "games": 84,
+    "h2": [
+     547,
+     765
+    ]
+   },
+   {
+    "school": "LSU",
+    "code": "visitor_end",
+    "h1": [
+     309,
+     492
+    ],
+    "games": 96,
+    "h2": [
+     578,
+     895
+    ]
+   },
+   {
+    "school": "Louisville",
+    "code": "visitor_end",
+    "h1": [
+     297,
+     437
+    ],
+    "games": 87,
+    "h2": [
+     525,
+     758
+    ]
+   },
+   {
+    "school": "Missouri",
+    "code": "visitor_end",
+    "h1": [
+     327,
+     455
+    ],
+    "games": 87,
+    "h2": [
+     581,
+     805
+    ]
+   },
+   {
+    "school": "Ohio State",
+    "code": "visitor_end",
+    "h1": [
+     361,
+     505
+    ],
+    "games": 88,
+    "h2": [
+     582,
+     817
+    ]
+   },
+   {
+    "school": "Oklahoma",
+    "code": "visitor_end",
+    "h1": [
+     408,
+     575
+    ],
+    "games": 85,
+    "h2": [
+     717,
+     1009
+    ]
+   },
+   {
+    "school": "Oregon",
+    "code": "visitor_end",
+    "h1": [
+     252,
+     352
+    ],
+    "games": 81,
+    "h2": [
+     465,
+     651
+    ]
+   },
+   {
+    "school": "Rutgers",
+    "code": "visitor_end",
+    "h1": [
+     375,
+     538
+    ],
+    "games": 94,
+    "h2": [
+     689,
+     1034
+    ]
+   },
+   {
+    "school": "South Carolina",
+    "code": "visitor_end",
+    "h1": [
+     268,
+     388
+    ],
+    "games": 87,
+    "h2": [
+     421,
+     621
+    ]
+   },
+   {
+    "school": "TCU",
+    "code": "visitor_end",
+    "h1": [
+     325,
+     468
+    ],
+    "games": 99,
+    "h2": [
+     654,
+     941
+    ]
+   },
+   {
+    "school": "Texas Tech",
+    "code": "visitor_end",
+    "h1": [
+     393,
+     543
+    ],
+    "games": 90,
+    "h2": [
+     686,
+     939
+    ]
+   },
+   {
+    "school": "UCF",
+    "code": "visitor_end",
+    "h1": [
+     353,
+     509
+    ],
+    "games": 83,
+    "h2": [
+     540,
+     773
+    ]
+   },
+   {
+    "school": "UCLA",
+    "code": "visitor_end",
+    "h1": [
+     263,
+     359
+    ],
+    "games": 84,
+    "h2": [
+     562,
+     770
+    ]
+   },
+   {
+    "school": "Virginia",
+    "code": "visitor_end",
+    "h1": [
+     354,
+     511
+    ],
+    "games": 85,
+    "h2": [
+     629,
+     883
+    ]
+   },
+   {
+    "school": "Wake Forest",
+    "code": "visitor_end",
+    "h1": [
+     362,
+     488
+    ],
+    "games": 94,
+    "h2": [
+     623,
+     870
+    ]
+   },
+   {
+    "school": "Washington",
+    "code": "visitor_end",
+    "h1": [
+     258,
+     371
+    ],
+    "games": 83,
+    "h2": [
+     444,
+     664
+    ]
+   },
+   {
+    "school": "Wisconsin",
+    "code": "visitor_end",
+    "h1": [
+     392,
+     529
+    ],
+    "games": 85,
+    "h2": [
+     584,
+     794
+    ]
+   },
+   {
+    "school": "Arkansas",
+    "code": "home_end",
+    "h1": [
+     369,
+     530
+    ],
+    "games": 91,
+    "h2": [
+     640,
+     940
+    ]
+   },
+   {
+    "school": "Baylor",
+    "code": "home_end",
+    "h1": [
+     288,
+     421
+    ],
+    "games": 84,
+    "h2": [
+     514,
+     774
+    ]
+   },
+   {
+    "school": "Mississippi State",
+    "code": "home_end",
+    "h1": [
+     307,
+     451
+    ],
+    "games": 86,
+    "h2": [
+     533,
+     767
+    ]
+   },
+   {
+    "school": "Syracuse",
+    "code": "home_end",
+    "h1": [
+     343,
+     456
+    ],
+    "games": 89,
+    "h2": [
+     553,
+     779
+    ]
+   },
+   {
+    "school": "Auburn",
+    "code": "both_ends",
+    "h1": [
+     435,
+     607
+    ],
+    "games": 86,
+    "h2": [
+     710,
+     991
+    ]
+   },
+   {
+    "school": "Cincinnati",
+    "code": "both_ends",
+    "h1": [
+     393,
+     562
+    ],
+    "games": 81,
+    "h2": [
+     642,
+     895
+    ]
+   },
+   {
+    "school": "Duke",
+    "code": "both_ends",
+    "h1": [
+     275,
+     396
+    ],
+    "games": 83,
+    "h2": [
+     502,
+     692
+    ]
+   },
+   {
+    "school": "Illinois",
+    "code": "both_ends",
+    "h1": [
+     299,
+     405
+    ],
+    "games": 84,
+    "h2": [
+     601,
+     841
+    ]
+   },
+   {
+    "school": "Iowa State",
+    "code": "both_ends",
+    "h1": [
+     289,
+     400
+    ],
+    "games": 88,
+    "h2": [
+     503,
+     715
+    ]
+   },
+   {
+    "school": "Kansas",
+    "code": "both_ends",
+    "h1": [
+     282,
+     405
+    ],
+    "games": 90,
+    "h2": [
+     625,
+     866
+    ]
+   },
+   {
+    "school": "Maryland",
+    "code": "both_ends",
+    "h1": [
+     311,
+     414
+    ],
+    "games": 89,
+    "h2": [
+     543,
+     753
+    ]
+   },
+   {
+    "school": "Miami",
+    "code": "both_ends",
+    "h1": [
+     302,
+     456
+    ],
+    "games": 91,
+    "h2": [
+     527,
+     746
+    ]
+   },
+   {
+    "school": "Michigan",
+    "code": "both_ends",
+    "h1": [
+     296,
+     417
+    ],
+    "games": 79,
+    "h2": [
+     500,
+     692
+    ]
+   },
+   {
+    "school": "Michigan State",
+    "code": "both_ends",
+    "h1": [
+     336,
+     442
+    ],
+    "games": 81,
+    "h2": [
+     566,
+     805
+    ]
+   },
+   {
+    "school": "Northwestern",
+    "code": "both_ends",
+    "h1": [
+     426,
+     567
+    ],
+    "games": 80,
+    "h2": [
+     620,
+     863
+    ]
+   },
+   {
+    "school": "Oklahoma State",
+    "code": "both_ends",
+    "h1": [
+     291,
+     417
+    ],
+    "games": 85,
+    "h2": [
+     551,
+     739
+    ]
+   },
+   {
+    "school": "Ole Miss",
+    "code": "both_ends",
+    "h1": [
+     385,
+     533
+    ],
+    "games": 83,
+    "h2": [
+     558,
+     830
+    ]
+   },
+   {
+    "school": "Purdue",
+    "code": "both_ends",
+    "h1": [
+     394,
+     514
+    ],
+    "games": 88,
+    "h2": [
+     707,
+     956
+    ]
+   },
+   {
+    "school": "Tennessee",
+    "code": "both_ends",
+    "h1": [
+     288,
+     406
+    ],
+    "games": 70,
+    "h2": [
+     436,
+     615
+    ]
+   },
+   {
+    "school": "Texas",
+    "code": "both_ends",
+    "h1": [
+     373,
+     548
+    ],
+    "games": 93,
+    "h2": [
+     684,
+     988
+    ]
+   },
+   {
+    "school": "Texas A&M",
+    "code": "both_ends",
+    "h1": [
+     295,
+     450
+    ],
+    "games": 85,
+    "h2": [
+     652,
+     918
+    ]
+   },
+   {
+    "school": "Alabama",
+    "code": "sideline",
+    "h1": [
+     318,
+     452
+    ],
+    "games": 90,
+    "h2": [
+     558,
+     858
+    ]
+   },
+   {
+    "school": "Florida",
+    "code": "sideline",
+    "h1": [
+     379,
+     564
+    ],
+    "games": 83,
+    "h2": [
+     698,
+     1002
+    ]
+   },
+   {
+    "school": "Georgia",
+    "code": "sideline",
+    "h1": [
+     177,
+     275
+    ],
+    "games": 53,
+    "h2": [
+     386,
+     558
+    ]
+   },
+   {
+    "school": "Houston",
+    "code": "sideline",
+    "h1": [
+     384,
+     553
+    ],
+    "games": 82,
+    "h2": [
+     642,
+     904
+    ]
+   },
+   {
+    "school": "Kansas State",
+    "code": "sideline",
+    "h1": [
+     368,
+     518
+    ],
+    "games": 96,
+    "h2": [
+     646,
+     859
+    ]
+   },
+   {
+    "school": "Vanderbilt",
+    "code": "sideline",
+    "h1": [
+     308,
+     445
+    ],
+    "games": 92,
+    "h2": [
+     554,
+     810
+    ]
+   },
+   {
+    "school": "West Virginia",
+    "code": "sideline",
+    "h1": [
+     281,
+     414
+    ],
+    "games": 76,
+    "h2": [
+     460,
+     667
+    ]
+   }
+  ]
+ },
+ "movers": {
+  "Men": [
+   {
+    "school": "BYU",
+    "season": "2012-13",
+    "half": "second half",
+    "what": "arrived",
+    "before": [
+     333,
+     478
+    ],
+    "after": [
+     1540,
+     2333
+    ],
+    "seasons_before": 7,
+    "seasons_after": 15
+   },
+   {
+    "school": "BYU",
+    "season": "2012-13",
+    "half": "first half",
+    "what": "same",
+    "before": [
+     174,
+     251
+    ],
+    "after": [
+     982,
+     1412
+    ],
+    "seasons_before": 7,
+    "seasons_after": 15
+   },
+   {
+    "school": "Tennessee",
+    "season": "2022-23",
+    "half": "first half",
+    "what": "arrived",
+    "before": [
+     1122,
+     1630
+    ],
+    "after": [
+     354,
+     492
+    ],
+    "seasons_before": 17,
+    "seasons_after": 5
+   },
+   {
+    "school": "Tennessee",
+    "season": "2022-23",
+    "half": "second half",
+    "what": "arrived",
+    "before": [
+     1797,
+     2588
+    ],
+    "after": [
+     554,
+     812
+    ],
+    "seasons_before": 17,
+    "seasons_after": 5
+   },
+   {
+    "school": "Ohio State",
+    "season": "2010-11",
+    "half": "first half",
+    "what": "left",
+    "before": [
+     195,
+     280
+    ],
+    "after": [
+     1018,
+     1448
+    ],
+    "seasons_before": 5,
+    "seasons_after": 17
+   },
+   {
+    "school": "Ohio State",
+    "season": "2010-11",
+    "half": "second half",
+    "what": "same",
+    "before": [
+     380,
+     564
+    ],
+    "after": [
+     1735,
+     2425
+    ],
+    "seasons_before": 5,
+    "seasons_after": 17
+   },
+   {
+    "school": "UNLV",
+    "season": "2019-20",
+    "half": "second half",
+    "what": "arrived",
+    "before": [
+     1273,
+     1825
+    ],
+    "after": [
+     896,
+     1251
+    ],
+    "seasons_before": 14,
+    "seasons_after": 7
+   },
+   {
+    "school": "UNLV",
+    "season": "2019-20",
+    "half": "first half",
+    "what": "same",
+    "before": [
+     720,
+     1073
+    ],
+    "after": [
+     574,
+     771
+    ],
+    "seasons_before": 14,
+    "seasons_after": 7
+   },
+   {
+    "school": "West Virginia",
+    "season": "2026-27",
+    "half": "second half",
+    "what": "arrived",
+    "before": [
+     2342,
+     3318
+    ],
+    "after": [
+     19,
+     30
+    ],
+    "seasons_before": 21,
+    "seasons_after": 1
+   },
+   {
+    "school": "West Virginia",
+    "season": "2026-27",
+    "half": "first half",
+    "what": "same",
+    "before": [
+     1404,
+     2094
+    ],
+    "after": [
+     22,
+     35
+    ],
+    "seasons_before": 21,
+    "seasons_after": 1
+   },
+   {
+    "school": "Utah",
+    "season": "2026-27",
+    "half": "second half",
+    "what": "arrived",
+    "before": [
+     2195,
+     3162
+    ],
+    "after": [
+     60,
+     90
+    ],
+    "seasons_before": 21,
+    "seasons_after": 1
+   },
+   {
+    "school": "Indiana",
+    "season": "2026-27",
+    "half": "first half",
+    "what": "arrived",
+    "before": [
+     1354,
+     2034
+    ],
+    "after": [
+     22,
+     33
+    ],
+    "seasons_before": 21,
+    "seasons_after": 1
+   },
+   {
+    "school": "Indiana",
+    "season": "2026-27",
+    "half": "second half",
+    "what": "same",
+    "before": [
+     2404,
+     3471
+    ],
+    "after": [
+     60,
+     89
+    ],
+    "seasons_before": 21,
+    "seasons_after": 1
+   }
+  ],
+  "Women": [
+   {
+    "school": "BYU",
+    "season": "2012-13",
+    "half": "second half",
+    "what": "arrived",
+    "before": [
+     53,
+     75
+    ],
+    "after": [
+     814,
+     1181
+    ],
+    "seasons_before": 3,
+    "seasons_after": 14
+   },
+   {
+    "school": "BYU",
+    "season": "2012-13",
+    "half": "first half",
+    "what": "same",
+    "before": [
+     23,
+     30
+    ],
+    "after": [
+     508,
+     706
+    ],
+    "seasons_before": 3,
+    "seasons_after": 14
+   },
+   {
+    "school": "Tennessee",
+    "season": "2022-23",
+    "half": "first half",
+    "what": "arrived",
+    "before": [
+     841,
+     1270
+    ],
+    "after": [
+     288,
+     406
+    ],
+    "seasons_before": 17,
+    "seasons_after": 5
+   },
+   {
+    "school": "Tennessee",
+    "season": "2022-23",
+    "half": "second half",
+    "what": "arrived",
+    "before": [
+     1362,
+     2029
+    ],
+    "after": [
+     436,
+     615
+    ],
+    "seasons_before": 17,
+    "seasons_after": 5
+   },
+   {
+    "school": "Ohio State",
+    "season": "2010-11",
+    "half": "first half",
+    "what": "left",
+    "before": [
+     169,
+     237
+    ],
+    "after": [
+     915,
+     1280
+    ],
+    "seasons_before": 5,
+    "seasons_after": 17
+   },
+   {
+    "school": "Ohio State",
+    "season": "2010-11",
+    "half": "second half",
+    "what": "same",
+    "before": [
+     270,
+     411
+    ],
+    "after": [
+     1724,
+     2384
+    ],
+    "seasons_before": 5,
+    "seasons_after": 17
+   },
+   {
+    "school": "West Virginia",
+    "season": "2026-27",
+    "half": "second half",
+    "what": "arrived",
+    "before": [
+     1978,
+     2894
+    ],
+    "after": [
+     24,
+     42
+    ],
+    "seasons_before": 21,
+    "seasons_after": 1
+   },
+   {
+    "school": "West Virginia",
+    "season": "2026-27",
+    "half": "first half",
+    "what": "same",
+    "before": [
+     1162,
+     1717
+    ],
+    "after": [
+     18,
+     29
+    ],
+    "seasons_before": 21,
+    "seasons_after": 1
+   },
+   {
+    "school": "Utah",
+    "season": "2026-27",
+    "half": "second half",
+    "what": "arrived",
+    "before": [
+     1793,
+     2526
+    ],
+    "after": [
+     41,
+     55
+    ],
+    "seasons_before": 19,
+    "seasons_after": 1
+   },
+   {
+    "school": "Indiana",
+    "season": "2026-27",
+    "half": "first half",
+    "what": "arrived",
+    "before": [
+     830,
+     1235
+    ],
+    "after": [
+     32,
+     45
+    ],
+    "seasons_before": 19,
+    "seasons_after": 1
+   },
+   {
+    "school": "Indiana",
+    "season": "2026-27",
+    "half": "second half",
+    "what": "same",
+    "before": [
+     1720,
+     2521
+    ],
+    "after": [
+     42,
+     67
+    ],
+    "seasons_before": 19,
+    "seasons_after": 1
+   }
+  ]
+ },
+ "estimates": [
+  {
+   "label": "Men, 55 arenas compared",
+   "v": [
+    0.12,
+    -0.97,
+    1.21
+   ]
+  },
+  {
+   "label": "Women, 51 arenas compared",
+   "v": [
+    0.19,
+    -0.97,
+    1.35
+   ]
+  },
+  {
+   "label": "Men, schools that moved their students",
+   "v": [
+    -1.47,
+    -3.03,
+    0.1
+   ]
+  },
+  {
+   "label": "Women, schools that moved their students",
+   "v": [
+    1.25,
+    -0.26,
+    2.76
+   ]
+  }
+ ],
+ "n": {
+  "Men": {
+   "arenas": 55,
+   "games": 4859,
+   "attempts": 78845
+  },
+  "Women": {
+   "arenas": 51,
+   "games": 4405,
+   "attempts": 65119
+  }
+ }
+}
